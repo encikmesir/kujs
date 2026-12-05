@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ku.js — Zero-Config Local-First Micro-Framework</title>
+  <link rel="icon" type="image/png" href="assets/img/logo.png" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script src="assets/js/ku.js"></script>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="brand">
+        <a href="index.html">
+          <img src="assets/img/logo.png" alt="ku.js" class="brand-logo" />
+        </a>
+        <span class="version-tag">v0.4</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#demo">Playground</a>
+        <a href="#principles">Principles</a>
+        <a href="#updates">Updates</a>
+        <a href="docs.html">Docs</a>
+        <a href="examples/pos.html">POS Demo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <span class="eyebrow">Local-First &bull; IndexedDB &bull; Auto-Sync</span>
+      <h1>Build offline-ready web apps with zero configuration.</h1>
+      <p>
+        <strong>ku.js</strong> connects simple HTML attributes directly to reactive state, automatic IndexedDB storage, and background sync. No bundlers, no boilerplate, and data stays safe offline.
+      </p>
+
+      <div class="cdn-box">
+        <code id="cdn-code"></code>
+        <button id="copy-btn" class="btn btn-copy">Copy</button>
+      </div>
+
+      <script>
+        const scriptTag = '<script src="https://' + 'kujs.com' + '/assets/js/ku.js"><\/script>';
+        document.getElementById('cdn-code').textContent = scriptTag;
+        document.getElementById('copy-btn').onclick = function() {
+          navigator.clipboard.writeText(scriptTag);
+          this.textContent = 'Copied';
+        };
+      </script>
+
+    </section>
+
+    <hr class="section-divider" />
+
+    <!-- Live Demo -->
+    <section id="demo" class="demo-section">
+      <div class="demo-info">
+        <span class="eyebrow">Live Example</span>
+        <h2>Offline-First &amp; Sync Ready</h2>
+        <p>
+          Try turning off your Wi-Fi or switching DevTools to <strong>Offline</strong>. Notice the status badge updates automatically via <code>ku-online</code> and <code>ku-offline</code> while IndexedDB keeps everything saved.
+        </p>
+        <pre class="code-block">&lt;div ku-app="todoDemo"&gt;
+  &lt;span ku-online&gt;Online&lt;/span&gt;
+  &lt;span ku-offline&gt;Offline&lt;/span&gt;
+
+  &lt;input ku-bind="draft" ku-enter="addTask()" /&gt;
+  &lt;button ku-click="addTask()"&gt;Add&lt;/button&gt;
+
+  &lt;ul&gt;
+    &lt;li ku-for="task in tasks"&gt;
+      &lt;span ku-item-text="title"&gt;&lt;/span&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</pre>
+      </div>
+
+      <div ku-app="todoDemo" class="app-card">
+        <div class="app-header">
+          <h3>Local Tasks</h3>
+          <div class="status-pill">
+            <span ku-online class="status-dot"></span>
+            <span ku-offline class="status-dot-offline"></span>
+            <span ku-sync-status>Online • IndexedDB Synced</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <input
+            ku-bind="draft"
+            ku-enter="addTask()"
+            type="text"
+            placeholder="Write a task and press Enter..."
+            class="input-field"
+          />
+          <button ku-click="addTask()" class="btn btn-primary">Add</button>
+        </div>
+
+        <ul class="task-list">
+          <li ku-for="task in tasks" class="task-item">
+            <span ku-item-text="title"></span>
+            <button ku-remove class="btn-delete">Remove</button>
+          </li>
+        </ul>
+
+        <div class="app-footer">
+          <span>Stored in IndexedDB</span>
+          <div class="footer-actions">
+            <button ku-click="forceSync()" class="btn-reset">Sync Now</button>
+            <button ku-click="clearAll()" class="btn-reset">Clear</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider" />
+
+    <!-- Principles -->
+    <section id="principles" class="features-section">
+      <div class="features-grid">
+        <div class="feature-item">
+          <h3>Zero Build Step</h3>
+          <p>Include a single script tag in plain HTML, PHP, or Laravel Blade. Works immediately without Node or bundlers.</p>
+        </div>
+        <div class="feature-item">
+          <h3>Automatic IndexedDB</h3>
+          <p>State changes persist asynchronously to IndexedDB, handling thousands of records offline effortlessly.</p>
+        </div>
+        <div class="feature-item">
+          <h3>Built-in ku.sync()</h3>
+          <p>Detects network state automatically and pushes queued IndexedDB updates to your API when back online.</p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider" />
+
+    <!-- Waitlist -->
+    <section id="updates" class="waitlist-section">
+      <h2>Follow v0.4 Development</h2>
+      <p>Next up: conflict resolution rules and official Laravel / REST backend adapters for <code>ku.sync()</code>.</p>
+      <form onsubmit="event.preventDefault(); alert('Terima kasih! Email anda direkodkan.');" class="waitlist-form">
+        <input type="email" required placeholder="you@domain.com" class="input-field" />
+        <button type="submit" class="btn btn-primary">Subscribe</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      &copy; 2026 ku.js &bull; MIT License
+    </div>
+  </footer>
+
+  <script>
+    ku.create('todoDemo', {
+      data: {
+        draft: '',
+        tasks: [
+          { title: 'Test ku.js v0.3 locally on Laragon' },
+          { title: 'Toggle Offline mode in browser DevTools' }
+        ]
+      },
+      // Konfigurasi sync (sedia disambung ke API sebenar)
+      sync: {
+        auto: true,
+        endpoint: null // Tukar kepada '/api/sync' apabila backend sedia
+      },
+      methods: {
+        addTask() {
+          if (!this.draft.trim()) return;
+          this.tasks.push({ title: this.draft.trim() });
+          this.draft = '';
+        },
+        forceSync() {
+          this.$sync();
+        },
+        clearAll() {
+          this.tasks = [];
+        }
+      }
+    });
+  </script>
+</body>
+</html>

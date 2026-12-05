@@ -1,0 +1,5 @@
+/assets/js/ku.js
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+  Cache-Control: public, max-age=3600
+  Content-Type: application/javascript; charset=utf-8

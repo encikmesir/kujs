@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Documentation — ku.js v0.4</title>
+  <link rel="icon" type="image/png" href="assets/img/logo.png" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    /* Gaya tambahan khusus untuk halaman dokumentasi */
+    .docs-header {
+      padding: 4rem 0 2.5rem;
+      max-width: 680px;
+    }
+    .docs-header h1 {
+      font-size: 2.25rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.75rem;
+    }
+    .docs-header p {
+      color: var(--text-body);
+      font-size: 1.05rem;
+    }
+    .doc-section {
+      padding: 3rem 0;
+    }
+    .doc-section h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+    .doc-section > p {
+      color: var(--text-body);
+      font-size: 0.925rem;
+      margin-bottom: 1.5rem;
+      max-width: 680px;
+    }
+    .code-wrapper {
+      position: relative;
+    }
+    .code-wrapper .btn-copy {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+    }
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      font-size: 0.875rem;
+      text-align: left;
+    }
+    .ref-table th {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-strong);
+      padding: 0.75rem 0.5rem;
+    }
+    .ref-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 0.5rem;
+      vertical-align: top;
+      color: var(--text-body);
+    }
+    .ref-table td:first-child {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--text-main);
+      white-space: nowrap;
+      width: 190px;
+    }
+    .inline-code {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+      color: var(--text-main);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="brand">
+        <a href="index.html">
+          <img src="assets/img/logo.png" alt="ku.js" class="brand-logo" />
+        </a>
+        <span class="version-tag">v0.4</span>
+      </div>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="#quickstart">Quick Start</a>
+        <a href="#directives">Attributes</a>
+        <a href="#sync">Sync API</a>
+        <a href="examples/pos.html">POS Demo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Header -->
+    <section class="docs-header">
+      <span class="eyebrow">Documentation</span>
+      <h1>Getting Started with ku.js</h1>
+      <p>
+        Everything you need to build reactive, offline-first web interfaces with automatic IndexedDB persistence and background sync.
+      </p>
+    </section>
+
+    <hr class="section-divider" />
+
+    <!-- 1. Installation -->
+    <section id="quickstart" class="doc-section">
+      <h2>1. Installation</h2>
+      <p>
+        Add a single <span class="inline-code">&lt;script&gt;</span> tag to your HTML, PHP, or Laravel Blade template. No build tools or package managers required.
+      </p>
+      <div class="code-wrapper">
+        <button class="btn btn-copy" data-copy-target="install-snippet">Copy</button>
+        <pre id="install-snippet" class="code-block"></pre>
+      </div>
+    </section>
+
+    <hr class="section-divider" />
+
+    <!-- 2. HTML Directives Reference -->
+    <section id="directives" class="doc-section">
+      <h2>2. HTML Attributes Reference</h2>
+      <p>
+        All reactivity and offline UI states are controlled directly through declarative <span class="inline-code">ku-*</span> attributes inside a <span class="inline-code">ku-app</span> container.
+      </p>
+
+      <table class="ref-table">
+        <thead>
+          <tr>
+            <th>Attribute</th>
+            <th>Description &amp; Usage</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>ku-app="name"</td>
+            <td>Defines the root container for an application instance and links it to a dedicated IndexedDB store key.</td>
+          </tr>
+          <tr>
+            <td>ku-bind="key"</td>
+            <td>Creates a two-way reactive binding on <span class="inline-code">&lt;input&gt;</span>, <span class="inline-code">&lt;textarea&gt;</span>, or <span class="inline-code">&lt;select&gt;</span> elements.</td>
+          </tr>
+          <tr>
+            <td>ku-text="key"</td>
+            <td>Renders reactive state values as plain text inside any HTML tag.</td>
+          </tr>
+          <tr>
+            <td>ku-click="fn()"</td>
+            <td>Triggers a method defined inside <span class="inline-code">methods</span> when the element is clicked, then persists state.</td>
+          </tr>
+          <tr>
+            <td>ku-enter="fn()"</td>
+            <td>Triggers a method when the user presses the <strong>Enter</strong> key inside an input field.</td>
+          </tr>
+          <tr>
+            <td>ku-for="item in list"</td>
+            <td>Loops over an array in your state and clones the element for each item.</td>
+          </tr>
+          <tr>
+            <td>ku-item-text="prop"</td>
+            <td>Used inside a <span class="inline-code">ku-for</span> loop to display a property of the current item (or the item itself if primitive).</td>
+          </tr>
+          <tr>
+            <td>ku-remove</td>
+            <td>Used inside a <span class="inline-code">ku-for</span> loop to automatically remove that specific item from the array on click.</td>
+          </tr>
+          <tr>
+            <td>ku-online</td>
+            <td>Displays the element only when the browser has an active network connection (<span class="inline-code">navigator.onLine === true</span>).</td>
+          </tr>
+          <tr>
+            <td>ku-offline</td>
+            <td>Displays the element only when the device goes offline.</td>
+          </tr>
+          <tr>
+            <td>ku-sync-status</td>
+            <td>Automatically updates text to reflect real-time storage and sync state (e.g., <em>Online • IndexedDB Synced</em> or <em>Offline • Queued Locally</em>).</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <hr class="section-divider" />
+
+    <!-- 3. Computed & Lifecycle Hooks -->
+    <section id="computed" class="doc-section">
+      <h2>3. Computed Properties &amp; Hooks</h2>
+      <p>
+        Use <span class="inline-code">computed</span> for derived values (like cart totals) that automatically recalculate whenever state changes or items are removed via <span class="inline-code">ku-remove</span>. Use <span class="inline-code">onChange()</span> to run logic right after IndexedDB saves.
+      </p>
+      <div class="code-wrapper">
+        <button class="btn btn-copy" data-copy-target="computed-snippet">Copy</button>
+        <pre id="computed-snippet" class="code-block">ku.create('cartApp', {
+          data: {
+            items: [
+            { name: 'Item A', price: 10 },
+            { name: 'Item B', price: 15 }
+            ]
+          },
+          computed: {
+            total() {
+              return this.items.reduce((sum, item) => sum + item.price, 0);
+            }
+          },
+          onChange() {
+            console.log('Saved to IndexedDB. New total:', this.total);
+          }
+        });</pre>
+        </div>
+      </section>
+
+    <hr class="section-divider" />
+
+    <!-- 4. Sync & JavaScript API -->
+    <section id="sync" class="doc-section">
+      <h2>3. Background Sync &amp; JS API</h2>
+      <p>
+        Configure <span class="inline-code">sync</span> inside <span class="inline-code">ku.create()</span> to automatically push IndexedDB changes to your REST or Laravel backend whenever online.
+      </p>
+      <div class="code-wrapper">
+        <button class="btn btn-copy" data-copy-target="sync-snippet">Copy</button>
+        <pre id="sync-snippet" class="code-block">ku.create('posCart', {
+  data: {
+    items: []
+  },
+  sync: {
+    auto: true, // Automatically sync on change &amp; when reconnecting online
+    endpoint: '/api/pos/sync',
+    method: 'POST',
+    headers: {
+      'Authorization': 'Bearer YOUR_TOKEN'
+    },
+    onSyncSuccess() { console.log('Synced to server'); },
+    onSyncError(err) { console.warn('Queued offline', err); }
+  },
+  methods: {
+    manualPush() {
+      this.$sync(); // Trigger manual sync anytime
+    }
+  }
+});
+
+// Or trigger sync globally from outside the app:
+ku.sync('posCart');</pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      &copy; 2026 ku.js &bull; MIT License
+    </div>
+  </footer>
+
+  <script>
+    // Bina contoh kod Installation tanpa URL terpotong
+    const cdnUrl = 'https://' + 'kujs.com' + '/assets/js/ku.js';
+    const installCode = [
+      '<!DOCTYPE html>',
+      '<html>',
+      '<head>',
+      '  <script src="' + cdnUrl + '"><\/script>',
+      '</head>',
+      '<body>',
+      '  <div ku-app="counter">',
+      '    <p>Count: <span ku-text="count"></span></p>',
+      '    <button ku-click="increment()">+1</button>',
+      '  </div>',
+      '',
+      '  <script>',
+      "    ku.create('counter', {",
+      '      data: { count: 0 },',
+      '      methods: {',
+      '        increment() { this.count++; }',
+      '      }',
+      '    });',
+      '  <\/script>',
+      '</body>',
+      '</html>'
+    ].join('\n');
+
+    document.getElementById('install-snippet').textContent = installCode;
+
+    // Aktifkan semua butang Copy pada halaman dokumentasi
+    document.querySelectorAll('[data-copy-target]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-copy-target');
+        const textToCopy = document.getElementById(targetId).textContent;
+        navigator.clipboard.writeText(textToCopy);
+        btn.textContent = 'Copied';
+        setTimeout(() => {
+          btn.textContent = 'Copy';
+        }, 2000);
+      });
+    });
+  </script>
+
+</body>
+</html>
