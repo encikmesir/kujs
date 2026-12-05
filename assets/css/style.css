@@ -15,7 +15,7 @@
   --accent-hover: #09090b;
   --accent-soft: #f4f4f5;
   --danger: #18181b;
-  --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Caveat", cursive;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
@@ -85,7 +85,7 @@ body {
 }
 
 .version-tag {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.72rem;
   color: var(--text-body);
   background-color: var(--bg-subtle);
@@ -117,7 +117,7 @@ body {
 }
 
 .eyebrow {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   color: var(--text-muted);
   font-weight: 600;
@@ -152,7 +152,7 @@ body {
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 0.65rem 0.9rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.85rem;
   max-width: 100%;
 }
@@ -247,7 +247,7 @@ body {
 }
 
 .demo-info code {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.82rem;
   background-color: var(--bg-subtle);
   padding: 0.15rem 0.35rem;
@@ -261,7 +261,7 @@ body {
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 1.15rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.78rem;
   color: var(--text-main);
   overflow-x: auto;
@@ -293,7 +293,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.7rem;
   color: var(--text-body);
   background-color: var(--accent-soft);
@@ -426,7 +426,7 @@ body {
 }
 
 .waitlist-section code {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.8rem;
   background-color: var(--bg-subtle);
   padding: 0.1rem 0.35rem;
