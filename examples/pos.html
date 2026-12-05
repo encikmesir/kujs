@@ -47,7 +47,7 @@
       text-align: left;
       cursor: pointer;
       transition: all 0.15s;
-      font-family: var(--font-sans);
+      font-family: var(--font-opensans);
     }
     .product-btn:hover {
       border-color: var(--text-main);
@@ -61,7 +61,7 @@
     }
     .product-price {
       display: block;
-      font-family: var(--font-mono);
+      font-family: var(--font-nunito);
       font-size: 0.8rem;
       color: var(--text-muted);
       margin-top: 0.25rem;
@@ -77,7 +77,7 @@
       font-size: 1.05rem;
     }
     .summary-total {
-      font-family: var(--font-mono);
+      font-family: var(--font-nunito);
     }
     .checkout-actions {
       display: flex;
@@ -94,7 +94,7 @@
     }
     .history-title {
       font-size: 0.8rem;
-      font-family: var(--font-mono);
+      font-family: var(--font-nunito);
       text-transform: uppercase;
       color: var(--text-muted);
       margin-bottom: 0.75rem;
@@ -167,7 +167,7 @@
           <div>
             <div ku-for="rec in receipts" class="receipt-item">
               <span ku-item-text="label"></span>
-              <span ku-item-text="amount" style="font-family: var(--font-mono); font-weight: 600;"></span>
+              <span ku-item-text="amount" style="font-family: var(--font-nunito); font-weight: 600;"></span>
             </div>
           </div>
         </div>
