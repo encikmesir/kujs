@@ -14,22 +14,7 @@
   <body>
 
     <!-- Navbar -->
-    <header class="navbar">
-      <div class="container nav-inner">
-        <div class="brand">
-          <a href="index.html">
-            <img src="assets/img/logo.png" alt="ku.js" class="brand-logo" />
-          </a>
-          <span class="version-tag">v0.4</span>
-        </div>
-        <nav class="nav-links">
-          <a href="#playground">Playground</a>
-          <a href="#tools">Features</a>
-          <a href="docs.html">Docs</a>
-          <a href="examples/pos.html" class="nav-cta">POS Demo</a>
-        </nav>
-      </div>
-    </header>
+    <div id="shared-header"></div>
 
     <main class="container">
       <!-- Centered Hero (jan.ai style) -->
@@ -187,47 +172,7 @@
     </main>
 
     <!-- Multi-Column Footer (jan.ai style) -->
-    <footer class="site-footer">
-      <div class="container">
-        <div class="footer-grid">
-          <div class="footer-col">
-            <h4>Framework</h4>
-            <ul>
-              <li><a href="#playground">Playground</a></li>
-              <li><a href="#tools">Features</a></li>
-              <li><a href="docs.html#computed">Computed &amp; Hooks</a></li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h4>Resources</h4>
-            <ul>
-              <li><a href="docs.html">Documentation</a></li>
-              <li><a href="docs.html#quickstart">Quick Start</a></li>
-              <li><a href="docs.html#sync">Sync API</a></li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h4>Use Cases</h4>
-            <ul>
-              <li><a href="examples/pos.html">Offline POS Demo</a></li>
-              <li><a href="#playground">Local Task Manager</a></li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h4>Open Source</h4>
-            <ul>
-              <li><a href="LICENSE">MIT License</a></li>
-              <li><a href="README.md">GitHub README</a></li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="footer-bottom">
-          <span><strong>ku.js</strong> — Zero-Config Local-First Micro-Framework</span>
-          <span>&copy; 2026 ku.js &bull; MIT License</span>
-        </div>
-      </div>
-    </footer>
+    <div id="shared-footer"></div>
 
     <script>
       // Jana pautan CDN penuh tanpa terpotong
@@ -267,5 +212,6 @@
         }
       });
     </script>
+    <script src="assets/js/layout.js"></script>
   </body>
   </html>

@@ -112,21 +112,7 @@
 <body>
 
   <!-- Navbar -->
-  <header class="navbar">
-    <div class="container nav-inner">
-      <div class="brand">
-        <a href="../index.html">
-          <img src="../assets/img/logo.png" alt="ku.js" class="brand-logo" />
-        </a>
-        <span class="version-tag">Use Case: Offline POS</span>
-      </div>
-
-      <nav class="nav-links">
-        <a href="../index.html">Home</a>
-        <a href="../docs.html">Docs</a>
-      </nav>
-    </div>
-  </header>
+  <div id="shared-header"></div>
 
   <main class="container">
     <div ku-app="miniPos" class="pos-layout">
@@ -217,11 +203,7 @@
     </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      &copy; 2026 ku.js &bull; MIT License
-    </div>
-  </footer>
+  <div id="shared-footer"></div>
 
   <script>
     ku.create('miniPos', {
@@ -274,6 +256,6 @@
       }
     });
   </script>
-
+  <script src="../assets/js/layout.js"></script>
 </body>
 </html>
