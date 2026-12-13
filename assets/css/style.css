@@ -838,8 +838,50 @@ body {
 }
 
 /* =========================================================
-   Mobile Overflow Fix & Compact Adjustments
+   Mobile Hamburger Menu & Responsive Fixes
    ========================================================= */
+.brand {
+  flex-shrink: 0;
+}
+
+.nav-cta {
+  white-space: nowrap;
+}
+
+.mobile-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 36px;
+  height: 36px;
+  padding: 6px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.mobile-toggle span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: var(--text-main);
+  border-radius: 2px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+/* Animasi X apabila menu dibuka */
+.mobile-toggle.is-active span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.mobile-toggle.is-active span:nth-child(2) {
+  opacity: 0;
+}
+.mobile-toggle.is-active span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
 .showcase-grid > div,
 .showcase-grid .app-card,
 .code-block {
@@ -848,14 +890,47 @@ body {
 }
 
 @media (max-width: 639px) {
+  .nav-inner {
+    height: 62px;
+  }
+
+  .brand-logo {
+    height: 26px;
+  }
+
+  .mobile-toggle {
+    display: flex;
+  }
+
   .nav-links {
-    gap: 0.9rem;
-    font-size: 0.8rem;
+    display: none;
+    position: absolute;
+    top: 62px;
+    left: 0;
+    right: 0;
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--border);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.25rem 1.5rem 1.5rem;
+    gap: 1rem;
+    box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.08);
+  }
+
+  .nav-links.is-open {
+    display: flex;
+  }
+
+  .nav-links a {
+    width: 100%;
+    padding: 0.35rem 0;
+    font-size: 0.95rem;
   }
 
   .nav-cta {
-    padding: 0.35rem 0.75rem;
-    font-size: 0.75rem;
+    text-align: center;
+    padding: 0.6rem 1rem !important;
+    margin-top: 0.25rem;
   }
 
   .showcase-wrapper {
