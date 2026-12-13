@@ -2,7 +2,6 @@
  * Shared Header & Footer Component for ku.js
  */
 (function () {
-  // Kesan jika halaman berada dalam sub-folder seperti /examples/
   const isSubDir = window.location.pathname.includes('/examples/');
   const base = isSubDir ? '../' : '';
   const path = window.location.pathname;
@@ -10,7 +9,7 @@
   const isDocs = path.endsWith('docs.html');
   const isPos = path.endsWith('pos.html');
 
-  // 1. Suntik Shared Header
+  // 1. Suntik Shared Header (Tanpa version tag untuk paparan mobile lebih bersih)
   const headerPlaceholder = document.getElementById('shared-header');
   if (headerPlaceholder) {
     headerPlaceholder.outerHTML = `
@@ -20,7 +19,6 @@
             <a href="${base}index.html">
               <img src="${base}assets/img/logo.png" alt="ku.js" class="brand-logo" />
             </a>
-            <span class="version-tag">v0.4</span>
           </div>
           <nav class="nav-links">
             <a href="${base}index.html#playground">Playground</a>
@@ -33,7 +31,7 @@
     `;
   }
 
-  // 2. Suntik Shared Footer
+  // 2. Suntik Shared Footer (Dengan version tag & kredit Adam Yusoff)
   const footerPlaceholder = document.getElementById('shared-footer');
   if (footerPlaceholder) {
     footerPlaceholder.outerHTML = `
@@ -73,8 +71,12 @@
           </div>
 
           <div class="footer-bottom">
-            <span><strong>ku.js</strong> — Zero-Config Local-First Micro-Framework</span>
-            <span>&copy; 2026 ku.js &bull; MIT License</span>
+            <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
+              <img src="${base}assets/img/logo.png" alt="ku.js" class="brand-logo" />
+              <span class="version-tag">v0.4</span>
+              <span> - Zero-Config Local-First Micro-Framework</span>
+            </div>
+            <span>&copy; 2026 ku.js by Adam Yusoff &bull; MIT License</span>
           </div>
         </div>
       </footer>
