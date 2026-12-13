@@ -89,6 +89,25 @@ ku.create('cartApp', {
 
 ```
 
+## Two-Way Sync, Conflict Resolution & Laravel Adapter (v0.5)
+
+`ku.js` automatically detects `<meta name="csrf-token">` when `driver: 'laravel'` is enabled and supports three built-in conflict strategies (`client-wins`, `server-wins`, `merge`):
+
+```javascript
+ku.create('posApp', {
+  data: { items: [] },
+  sync: {
+    auto: true,
+    driver: 'laravel',
+    conflict: 'client-wins',
+    endpoint: '/ku/sync',
+    onConflict(localData, serverData) {
+      return { ...serverData, ...localData };
+    }
+  }
+});
+```
+
 ## License
 
 Released under the [MIT License](LICENSE)

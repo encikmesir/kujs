@@ -103,7 +103,7 @@
           <div class="footer-bottom">
             <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
               <span><strong>ku.js</strong> — Zero-Config Local-First Micro-Framework</span>
-              <span class="version-tag">v0.4</span>
+              <span class="version-tag">v0.5</span>
             </div>
             <span>&copy; 2026 ku.js by Adam Yusoff &bull; MIT License</span>
           </div>

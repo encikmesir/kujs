@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Documentation — ku.js v0.4</title>
+  <title>Documentation — ku.js v0.5</title>
   <link rel="icon" type="image/png" href="assets/img/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -215,10 +215,11 @@
 
       <hr class="section-divider" />
 
+      <!-- 4. Background Sync & Laravel Adapter -->
       <section id="sync" class="doc-section">
-        <h2>3. Background Sync &amp; JS API</h2>
+        <h2>4. Background Sync &amp; Laravel Adapter (v0.5)</h2>
         <p>
-          Configure <span class="inline-code">sync</span> inside <span class="inline-code">ku.create()</span> to automatically push IndexedDB changes to your REST or Laravel backend whenever online.
+          Configure <span class="inline-code">sync</span> inside <span class="inline-code">ku.create()</span> for two-way synchronization, automatic Laravel CSRF handling (<span class="inline-code">driver: 'laravel'</span>), and conflict resolution (<span class="inline-code">'client-wins'</span>, <span class="inline-code">'server-wins'</span>, or <span class="inline-code">'merge'</span>).
         </p>
         <div class="code-wrapper">
           <button class="btn btn-copy" data-copy-target="sync-snippet">Copy</button>
@@ -227,27 +228,55 @@
               items: []
             },
             sync: {
-              auto: true, // Automatically sync on change &amp; when reconnecting online
-              endpoint: '/api/pos/sync',
-              method: 'POST',
-              headers: {
-                'Authorization': 'Bearer YOUR_TOKEN'
+              auto: true,
+              driver: 'laravel', // Auto-reads &lt;meta name="csrf-token"&gt;
+              conflict: 'client-wins', // 'client-wins' | 'server-wins' | 'merge'
+              endpoint: '/ku/sync',
+              onConflict(localData, serverData) {
+                // Optional custom merge logic
+                return { ...serverData, ...localData };
               },
-              onSyncSuccess() { console.log('Synced to server'); },
+              onSyncSuccess() { console.log('Synced with server'); },
               onSyncError(err) { console.warn('Queued offline', err); }
-            },
-            methods: {
-              manualPush() {
-                this.$sync(); // Trigger manual sync anytime
-              }
             }
           });
 
-          // Or trigger sync globally from outside the app:
-          ku.sync('posCart');
-          </pre>
+          // Trigger manual sync anytime:
+          ku.sync('posCart');</pre>
         </div>
       </section>
+
+      <hr class="section-divider" />
+
+      <!-- 5. Laravel Backend Route Example -->
+      <section id="laravel-backend" class="doc-section">
+        <h2>5. Laravel Backend Route Example</h2>
+        <p>
+          On the server side, handle incoming sync payloads in your <span class="inline-code">routes/web.php</span> or <span class="inline-code">routes/api.php</span> file and return the updated JSON state:
+        </p>
+        <div class="code-wrapper">
+          <button class="btn btn-copy" data-copy-target="laravel-snippet">Copy</button>
+          <pre id="laravel-snippet" class="code-block">use Illuminate\Http\Request;
+            use Illuminate\Support\Facades\Route;
+
+            Route::post('/ku/sync', function (Request $request) {
+              $app = $request-&gt;input('app');
+              $clientData = $request-&gt;input('data');
+              $clientMeta = $request-&gt;input('meta');
+
+              // Save $clientData to your database here...
+
+              return response()-&gt;json([
+              'status' =&gt; 'synced',
+              'meta' =&gt; ['updatedAt' =&gt; now()-&gt;timestamp * 1000],
+              'data' =&gt; $clientData
+              ]);
+            });</pre>
+        </div>
+      </section>
+
+
+
       </div>
     <!-- Lajur Kanan: Submenu Docs (Sticky) -->
       <aside class="docs-sidebar">
@@ -257,6 +286,7 @@
           <li><a href="#directives">2. HTML Attributes</a></li>
           <li><a href="#computed">3. Computed &amp; Hooks</a></li>
           <li><a href="#sync">4. Background Sync</a></li>
+          <li><a href="#laravel-backend">5. Laravel Backend</a></li>
         </ul>
       </aside>
 
