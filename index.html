@@ -1,192 +1,271 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ku.js — Zero-Config Local-First Micro-Framework</title>
-  <link rel="icon" type="image/png" href="assets/img/logo.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css" />
-  <script src="assets/js/ku.js"></script>
-</head>
-<body>
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ku.js — Zero-Config Local-First Micro-Framework</title>
+    <link rel="icon" type="image/png" href="assets/img/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <script src="assets/js/ku.js"></script>
+  </head>
+  <body>
 
-  <!-- Navbar -->
-  <header class="navbar">
-    <div class="container nav-inner">
-      <div class="brand">
-        <a href="index.html">
-          <img src="assets/img/logo.png" alt="ku.js" class="brand-logo" />
+    <!-- Navbar -->
+    <header class="navbar">
+      <div class="container nav-inner">
+        <div class="brand">
+          <a href="index.html">
+            <img src="assets/img/logo.png" alt="ku.js" class="brand-logo" />
+          </a>
+          <span class="version-tag">v0.4</span>
+        </div>
+        <nav class="nav-links">
+          <a href="#playground">Playground</a>
+          <a href="#tools">Features</a>
+          <a href="docs.html">Docs</a>
+          <a href="examples/pos.html" class="nav-cta">POS Demo</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Centered Hero (jan.ai style) -->
+      <section class="hero-centered">
+        <a href="docs.html" class="announcement-pill">
+          <span class="announcement-badge">New</span>
+          <span>v0.4 is live — Computed properties &amp; IndexedDB sync</span>
         </a>
-        <span class="version-tag">v0.4</span>
-      </div>
-      <nav class="nav-links">
-        <a href="#demo">Playground</a>
-        <a href="#principles">Principles</a>
-        <a href="#updates">Updates</a>
-        <a href="docs.html">Docs</a>
-        <a href="examples/pos.html">POS Demo</a>
-      </nav>
-    </div>
-  </header>
 
-  <main class="container">
-    <!-- Hero -->
-    <section class="hero">
-      <span class="eyebrow">Local-First &bull; IndexedDB &bull; Auto-Sync</span>
-      <h1>Build offline-ready web apps with zero configuration.</h1>
-      <p>
-        <strong>ku.js</strong> connects simple HTML attributes directly to reactive state, automatic IndexedDB storage, and background sync. No bundlers, no boilerplate, and data stays safe offline.
-      </p>
-
-      <div class="cdn-box">
-        <code id="cdn-code"></code>
-        <button id="copy-btn" class="btn btn-copy">Copy</button>
-      </div>
-
-      <script>
-        const scriptTag = '<script src="https://' + 'kujs.com' + '/assets/js/ku.js"><\/script>';
-        document.getElementById('cdn-code').textContent = scriptTag;
-        document.getElementById('copy-btn').onclick = function() {
-          navigator.clipboard.writeText(scriptTag);
-          this.textContent = 'Copied';
-        };
-      </script>
-
-    </section>
-
-    <hr class="section-divider" />
-
-    <!-- Live Demo -->
-    <section id="demo" class="demo-section">
-      <div class="demo-info">
-        <span class="eyebrow">Live Example</span>
-        <h2>Offline-First &amp; Sync Ready</h2>
+        <h1>Meet ku.js</h1>
         <p>
-          Try turning off your Wi-Fi or switching DevTools to <strong>Offline</strong>. Notice the status badge updates automatically via <code>ku-online</code> and <code>ku-offline</code> while IndexedDB keeps everything saved.
+          Your local-first micro-framework. Build reactive, offline-ready web apps with zero configuration and automatic IndexedDB storage.
         </p>
-        <pre class="code-block">&lt;div ku-app="todoDemo"&gt;
-  &lt;span ku-online&gt;Online&lt;/span&gt;
-  &lt;span ku-offline&gt;Offline&lt;/span&gt;
 
-  &lt;input ku-bind="draft" ku-enter="addTask()" /&gt;
-  &lt;button ku-click="addTask()"&gt;Add&lt;/button&gt;
+        <div class="hero-actions">
+          <a href="docs.html" class="btn-pill-dark">Get Started</a>
+          <a href="examples/pos.html" class="btn-pill-light">Try Offline POS</a>
+        </div>
 
-  &lt;ul&gt;
-    &lt;li ku-for="task in tasks"&gt;
-      &lt;span ku-item-text="title"&gt;&lt;/span&gt;
-    &lt;/li&gt;
-  &lt;/ul&gt;
-&lt;/div&gt;</pre>
-      </div>
+        <!-- CDN Pill -->
+        <div class="cdn-box">
+          <code id="cdn-code"></code>
+          <button id="copy-btn" class="btn btn-copy">Copy</button>
+        </div>
+      </section>
 
-      <div ku-app="todoDemo" class="app-card">
-        <div class="app-header">
-          <h3>Local Tasks</h3>
-          <div class="status-pill">
-            <span ku-online class="status-dot"></span>
-            <span ku-offline class="status-dot-offline"></span>
-            <span ku-sync-status>Online • IndexedDB Synced</span>
+      <!-- Showcase Frame (jan.ai app preview frame) -->
+      <section id="playground" class="showcase-wrapper">
+        <div class="showcase-topbar">
+          <div class="window-dots">
+            <span></span><span></span><span></span>
+          </div>
+          <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted);">
+            ku.js interactive playground — turn off Wi-Fi to test offline mode
+          </span>
+          <div style="width: 36px;"></div>
+        </div>
+
+        <div class="showcase-grid">
+          <!-- Left: Declarative HTML -->
+          <div>
+            <pre class="code-block">&lt;div ku-app="todoDemo"&gt;
+    &lt;span ku-online&gt;Online&lt;/span&gt;
+    &lt;span ku-offline&gt;Offline&lt;/span&gt;
+
+    &lt;input ku-bind="draft" ku-enter="addTask()" /&gt;
+    &lt;button ku-click="addTask()"&gt;Add&lt;/button&gt;
+
+    &lt;ul&gt;
+      &lt;li ku-for="task in tasks"&gt;
+        &lt;span ku-item-text="title"&gt;&lt;/span&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;</pre>
+          </div>
+
+          <!-- Right: Live Running Instance -->
+          <div ku-app="todoDemo" class="app-card">
+            <div class="app-header">
+              <h3>Local Tasks</h3>
+              <div class="status-pill">
+                <span ku-online class="status-dot"></span>
+                <span ku-offline class="status-dot-offline"></span>
+                <span ku-sync-status>Online • IndexedDB Synced</span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <input
+                ku-bind="draft"
+                ku-enter="addTask()"
+                type="text"
+                placeholder="Write a task and press Enter..."
+                class="input-field"
+              />
+              <button ku-click="addTask()" class="btn btn-primary">Add</button>
+            </div>
+
+            <ul class="task-list">
+              <li ku-for="task in tasks" class="task-item">
+                <span ku-item-text="title"></span>
+                <button ku-remove class="btn-delete">Remove</button>
+              </li>
+            </ul>
+
+            <div class="app-footer">
+              <span>Stored in IndexedDB</span>
+              <div class="footer-actions">
+                <button ku-click="forceSync()" class="btn-reset">Sync Now</button>
+                <button ku-click="clearAll()" class="btn-reset">Clear</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Open Source Strip (jan.ai "built in public" style) -->
+      <section class="public-strip">
+        <h2>ku.js is built in the open</h2>
+        <p>
+          We believe web tools should be lightweight, local-first, and free from complex build pipelines.
+        </p>
+        <div class="stats-row">
+          <div class="stat-chip"><strong>&lt; 4KB</strong> Gzipped Core</div>
+          <div class="stat-chip"><strong>0</strong> Dependencies</div>
+          <div class="stat-chip"><strong>IndexedDB</strong> Native Storage</div>
+          <div class="stat-chip"><strong>MIT</strong> Open Source</div>
+        </div>
+      </section>
+
+      <!-- Numbered Features (jan.ai 1, 2, 3 style) -->
+      <section id="tools" class="numbered-section">
+        <div class="section-heading-center">
+          <h2>All the tools you need to build offline-first</h2>
+        </div>
+
+        <div class="numbered-grid">
+          <div class="numbered-card">
+            <span class="step-badge">1</span>
+            <h3>Zero Build Step</h3>
+            <p>
+              Drop a single script tag into plain HTML, PHP, or Laravel Blade. Works immediately without Node, Webpack, or Vite.
+            </p>
+          </div>
+
+          <div class="numbered-card">
+            <span class="step-badge">2</span>
+            <h3>Automatic IndexedDB</h3>
+            <p>
+              State changes and computed totals persist asynchronously to browser IndexedDB, handling thousands of records offline.
+            </p>
+          </div>
+
+          <div class="numbered-card">
+            <span class="step-badge">3</span>
+            <h3>Built-in ku.sync()</h3>
+            <p>
+              Detects online and offline states automatically and pushes queued local updates to your REST or Laravel API.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Closing CTA Block (jan.ai style) -->
+      <section class="bottom-cta">
+        <h2>Start building with ku.js</h2>
+        <p>
+          Free &amp; open source. Subscribe to get notified when official Laravel and REST sync adapters drop in v0.5.
+        </p>
+        <form onsubmit="event.preventDefault(); alert('Terima kasih! Email anda direkodkan.');" class="waitlist-form">
+          <input type="email" required placeholder="you@domain.com" class="input-field" />
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+      </section>
+    </main>
+
+    <!-- Multi-Column Footer (jan.ai style) -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <h4>Framework</h4>
+            <ul>
+              <li><a href="#playground">Playground</a></li>
+              <li><a href="#tools">Features</a></li>
+              <li><a href="docs.html#computed">Computed &amp; Hooks</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Resources</h4>
+            <ul>
+              <li><a href="docs.html">Documentation</a></li>
+              <li><a href="docs.html#quickstart">Quick Start</a></li>
+              <li><a href="docs.html#sync">Sync API</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Use Cases</h4>
+            <ul>
+              <li><a href="examples/pos.html">Offline POS Demo</a></li>
+              <li><a href="#playground">Local Task Manager</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Open Source</h4>
+            <ul>
+              <li><a href="LICENSE">MIT License</a></li>
+              <li><a href="README.md">GitHub README</a></li>
+            </ul>
           </div>
         </div>
 
-        <div class="form-row">
-          <input
-            ku-bind="draft"
-            ku-enter="addTask()"
-            type="text"
-            placeholder="Write a task and press Enter..."
-            class="input-field"
-          />
-          <button ku-click="addTask()" class="btn btn-primary">Add</button>
-        </div>
-
-        <ul class="task-list">
-          <li ku-for="task in tasks" class="task-item">
-            <span ku-item-text="title"></span>
-            <button ku-remove class="btn-delete">Remove</button>
-          </li>
-        </ul>
-
-        <div class="app-footer">
-          <span>Stored in IndexedDB</span>
-          <div class="footer-actions">
-            <button ku-click="forceSync()" class="btn-reset">Sync Now</button>
-            <button ku-click="clearAll()" class="btn-reset">Clear</button>
-          </div>
+        <div class="footer-bottom">
+          <span><strong>ku.js</strong> — Zero-Config Local-First Micro-Framework</span>
+          <span>&copy; 2026 ku.js &bull; MIT License</span>
         </div>
       </div>
-    </section>
+    </footer>
 
-    <hr class="section-divider" />
+    <script>
+      // Jana pautan CDN penuh tanpa terpotong
+      const scriptTag = '<script src="https://' + 'kujs.com' + '/assets/js/ku.js"><\/script>';
+      document.getElementById('cdn-code').textContent = scriptTag;
+      document.getElementById('copy-btn').onclick = function() {
+        navigator.clipboard.writeText(scriptTag);
+        this.textContent = 'Copied';
+        setTimeout(() => { this.textContent = 'Copy'; }, 2000);
+      };
 
-    <!-- Principles -->
-    <section id="principles" class="features-section">
-      <div class="features-grid">
-        <div class="feature-item">
-          <h3>Zero Build Step</h3>
-          <p>Include a single script tag in plain HTML, PHP, or Laravel Blade. Works immediately without Node or bundlers.</p>
-        </div>
-        <div class="feature-item">
-          <h3>Automatic IndexedDB</h3>
-          <p>State changes persist asynchronously to IndexedDB, handling thousands of records offline effortlessly.</p>
-        </div>
-        <div class="feature-item">
-          <h3>Built-in ku.sync()</h3>
-          <p>Detects network state automatically and pushes queued IndexedDB updates to your API when back online.</p>
-        </div>
-      </div>
-    </section>
-
-    <hr class="section-divider" />
-
-    <!-- Waitlist -->
-    <section id="updates" class="waitlist-section">
-      <h2>Follow v0.4 Development</h2>
-      <p>Next up: conflict resolution rules and official Laravel / REST backend adapters for <code>ku.sync()</code>.</p>
-      <form onsubmit="event.preventDefault(); alert('Terima kasih! Email anda direkodkan.');" class="waitlist-form">
-        <input type="email" required placeholder="you@domain.com" class="input-field" />
-        <button type="submit" class="btn btn-primary">Subscribe</button>
-      </form>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      &copy; 2026 ku.js &bull; MIT License
-    </div>
-  </footer>
-
-  <script>
-    ku.create('todoDemo', {
-      data: {
-        draft: '',
-        tasks: [
-          { title: 'Test ku.js v0.3 locally on Laragon' },
-          { title: 'Toggle Offline mode in browser DevTools' }
-        ]
-      },
-      // Konfigurasi sync (sedia disambung ke API sebenar)
-      sync: {
-        auto: true,
-        endpoint: null // Tukar kepada '/api/sync' apabila backend sedia
-      },
-      methods: {
-        addTask() {
-          if (!this.draft.trim()) return;
-          this.tasks.push({ title: this.draft.trim() });
-          this.draft = '';
+      // Inisialisasi Playground
+      ku.create('todoDemo', {
+        data: {
+          draft: '',
+          tasks: [
+            { title: 'Test ku.js v0.4 layout inspired by jan.ai' },
+            { title: 'Toggle Offline mode in browser DevTools' }
+          ]
         },
-        forceSync() {
-          this.$sync();
+        sync: {
+          auto: true,
+          endpoint: null
         },
-        clearAll() {
-          this.tasks = [];
+        methods: {
+          addTask() {
+            if (!this.draft.trim()) return;
+            this.tasks.push({ title: this.draft.trim() });
+            this.draft = '';
+          },
+          forceSync() {
+            this.$sync();
+          },
+          clearAll() {
+            this.tasks = [];
+          }
         }
-      }
-    });
-  </script>
-</body>
-</html>
+      });
+    </script>
+  </body>
+  </html>
